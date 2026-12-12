@@ -18,7 +18,7 @@ The exercises are designed to be challenging but achievable. If you completed on
 
 New labs are welcome, especially:
 - A wallet-fingerprinting lab built on **real** transaction hex from the S4 fingerprint table (not invented wallet behavior)
-- A payjoin lab that runs against `payjoin-cli` on regtest
+- A PSBT scrubbing lab on regtest: build a PSBT with Bitcoin Core, list what each field reveals, and strip what an untrusted party shouldn't see (follow-up to the bonus session)
 - Rust versions of the Python labs
 - Season Two topics (see [SESSIONS.md](./SESSIONS.md))
 
@@ -53,7 +53,7 @@ Solutions live next to their lab in `labs/<lab>/solutions/`. If the lab has a gr
 
 ```
 privacy-track/
-├── README.md, SESSIONS.md       # overview and the 12 session plans
+├── README.md, SESSIONS.md       # overview and the session plans (12 + bonus)
 ├── FACILITATOR_GUIDE.md         # how to run any session
 ├── ISSUE_POOL.md, PR_CHECKLIST.md
 ├── labs/<topic>/

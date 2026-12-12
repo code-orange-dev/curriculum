@@ -20,7 +20,7 @@ python3 scan_benchmark.py          # Session 2: why do indexers exist?
 | `run_vectors.py` | run | Grades your code case by case and points at the exercise that's wrong |
 | `scan_benchmark.py` | run | Times your scanner and scales it up to a day of mainnet |
 | `secp.py`, `bech32m.py` | read | Tiny secp256k1 and bech32m, just enough for the lab |
-| `txin.py` | read | Which inputs count, and how their keys are pulled from scripts. Worth reading: it's where real implementations disagree (see the malleated-P2PKH vector and [bitcoin/bitcoin#36338](https://github.com/bitcoin/bitcoin/pull/36338)) |
+| `txin.py` | read | Which inputs count, and how their keys are pulled from scripts. Worth reading: it's where real implementations disagree (see the malleated-P2PKH vectors 21 to 23 and [bitcoin/bitcoin#36338](https://github.com/bitcoin/bitcoin/pull/36338), which fixed this in Bitcoin Core in October 2026) |
 | `solutions/` | peek later | Reference solutions. `--solution` runs them through the grader |
 | `vectors/` | - | `send_and_receive_test_vectors.json` from [bitcoin/bips](https://github.com/bitcoin/bips/tree/master/bip-0352) (BSD-2-Clause) |
 
@@ -34,7 +34,7 @@ python3 scan_benchmark.py          # Session 2: why do indexers exist?
   ·  13 Receiving with labels: label with even parity
         not implemented yet: generate_label()
 
-21/28 vectors passing
+24/31 vectors passing
 ```
 
 Add `-v` to see got/expected values when a case fails.
@@ -55,6 +55,6 @@ This is teaching code: slow and not constant-time. **Never paste real keys into 
 
 - [BIP352](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki) and its [reference.py](https://github.com/bitcoin/bips/blob/master/bip-0352/reference.py): compare your code line by line
 - [libsecp256k1 `silentpayments` module](https://github.com/bitcoin-core/secp256k1) (merged July 2026, PR #1765) and the light-client API follow-up (#1912)
-- [Bitcoin Core tracking issue #28536](https://github.com/bitcoin/bitcoin/issues/28536): BIP352 core logic merged in #35301; sending (#35302) and receiving (#32966) in review
+- [Bitcoin Core tracking issue #28536](https://github.com/bitcoin/bitcoin/issues/28536): BIP352 core logic merged in #35301 (September 2026, on `master`, not in a release as of 32.1); sending (#35302) and receiving (#32966) in review
 - [rust-silentpayments](https://github.com/cygnet3/rust-silentpayments), [bdk-sp](https://github.com/bitcoindevkit/bdk-sp), [BlindBit Oracle](https://github.com/setavenger/blindbit-oracle), [Frigate](https://github.com/sparrowwallet/frigate), [Dana wallet](https://github.com/cygnet3/danawallet)
 - [Bitcoin Optech: Silent Payments](https://bitcoinops.org/en/topics/silent-payments/): history and news

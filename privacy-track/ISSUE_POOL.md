@@ -80,6 +80,17 @@ Issue searches are filtered to open, unassigned `good first issue` items. They c
 | [cdk](https://github.com/cashubtc/cdk) | [good first issue](https://github.com/cashubtc/cdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee) | [open PRs](https://github.com/cashubtc/cdk/pulls?q=is%3Aopen+is%3Apr+-is%3Adraft) |
 | [Fedimint](https://github.com/fedimint/fedimint) | [good first issue](https://github.com/fedimint/fedimint/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee) | [open PRs](https://github.com/fedimint/fedimint/pulls?q=is%3Aopen+is%3Apr+-is%3Adraft) |
 
+### Bonus · Collaborative transactions (Fungi)
+
+Fungi is young and its specs are still drafts. Careful reading, questions and docs fixes are the useful first contributions. Read its [CONTRIBUTING](https://github.com/fungi-protocol/fungi/blob/main/CONTRIBUTING.md) and [REVIEWING](https://github.com/fungi-protocol/fungi/blob/main/REVIEWING.md) files first.
+
+| Project | Issues | Review / test |
+|---|---|---|
+| [Fungi docs](https://github.com/fungi-protocol/docs) (specs and BIP drafts) | [open issues](https://github.com/fungi-protocol/docs/issues?q=is%3Aopen+is%3Aissue) | [open PRs](https://github.com/fungi-protocol/docs/pulls?q=is%3Aopen+is%3Apr) (the draft chapters live here) |
+| [fungi](https://github.com/fungi-protocol/fungi) (Rust implementation) | [good first issue](https://github.com/fungi-protocol/fungi/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee) | [open PRs](https://github.com/fungi-protocol/fungi/pulls?q=is%3Aopen+is%3Apr+-is%3Adraft) |
+| [concurrent-psbt](https://github.com/fungi-protocol/concurrent-psbt) (PSBT merging and the scrubber) | [good first issue](https://github.com/fungi-protocol/concurrent-psbt/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee) | [open PRs](https://github.com/fungi-protocol/concurrent-psbt/pulls?q=is%3Aopen+is%3Apr+-is%3Adraft) |
+| [lumen-fingerprints](https://github.com/fungi-protocol/lumen-fingerprints) (transaction fingerprint survey, also useful for S4) | [good first issue](https://github.com/fungi-protocol/lumen-fingerprints/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee) | [open PRs](https://github.com/fungi-protocol/lumen-fingerprints/pulls?q=is%3Aopen+is%3Apr+-is%3Adraft) |
+
 Bitcoin Core doesn't use a beginner label. For Core, reviewing and testing PRs is the way in: see [Bitcoin Core PR Review Club](https://bitcoincore.reviews).
 
 ## Recording outcomes

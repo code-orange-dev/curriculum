@@ -1,6 +1,6 @@
 # Reading List
 
-> One short list per session of [The Privacy Sessions](../SESSIONS.md). **(R)** = read before the session if you can; everything else is for going deeper. Primary sources first, then explainers. Links verified September 2026.
+> One short list per session of [The Privacy Sessions](../SESSIONS.md). **(R)** = read before the session if you can; everything else is for going deeper. Primary sources first, then explainers. Links verified December 2026.
 
 ## Always useful
 
@@ -15,12 +15,14 @@
 - [Optech: Silent Payments](https://bitcoinops.org/en/topics/silent-payments/)
 - [BIP352 Index Server Specification](https://github.com/silent-payments/BIP0352-index-server-specification): tweak servers vs remote scanners (S2)
 - [BIP375](https://github.com/bitcoin/bips/blob/master/bip-0375.mediawiki) + [BIP374](https://github.com/bitcoin/bips/blob/master/bip-0374.mediawiki): sending SP with PSBTs and DLEQ proofs (hardware wallets)
-- Bitcoin Core: [tracking issue #28536](https://github.com/bitcoin/bitcoin/issues/28536), [#35301](https://github.com/bitcoin/bitcoin/pull/35301) (merged), [#35302](https://github.com/bitcoin/bitcoin/pull/35302), [#32966](https://github.com/bitcoin/bitcoin/pull/32966) (S3)
+- Bitcoin Core: [tracking issue #28536](https://github.com/bitcoin/bitcoin/issues/28536), [#35301](https://github.com/bitcoin/bitcoin/pull/35301) (merged September 2026), [#36338](https://github.com/bitcoin/bitcoin/pull/36338) (merged October 2026, S1), [#35302](https://github.com/bitcoin/bitcoin/pull/35302), [#32966](https://github.com/bitcoin/bitcoin/pull/32966) (S3)
 
 ## S4 · Chain analysis and fingerprinting
 
 - **(R)** [Bitcoin Wiki: Blockchain attacks on privacy](https://en.bitcoin.it/wiki/Privacy#Blockchain_attacks_on_privacy)
 - [Ishaana Misra: Wallet Fingerprinting](https://ishaana.com/blog/wallet_fingerprinting/): real wallets, real tells
+- [Lumen Fingerprints](https://fungi-protocol.github.io/lumen-fingerprints/): an explorer of how transactions in recent blocks are built, field by field ([source](https://github.com/fungi-protocol/lumen-fingerprints))
+- Ghesmati, Kern, Judmayer, Stifter, [Unnecessary Input Heuristics & PayJoin Transactions](https://eprint.iacr.org/2022/589) (2022)
 - Hughes, [A Cypherpunk's Manifesto](https://www.activism.net/cypherpunk/manifesto.html) (1993)
 
 ## S5 · Coin selection and change
@@ -45,6 +47,7 @@
 ## S8 · Network privacy
 
 - **(R)** [Bitcoin Core 31.0 release notes](https://bitcoincore.org/en/releases/31.0/): `-privatebroadcast` and embedded asmap
+- [Bitcoin Core 32.1 release notes](https://bitcoincore.org/en/releases/32.1/): a fixed IP leak in private broadcast, new limits on its queue, and `asmap_version` in `getnetworkinfo`
 - [BIP324: v2 P2P transport](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki) · [Optech: v2 transport](https://bitcoinops.org/en/topics/v2-p2p-transport/)
 - [Optech: Eclipse attacks](https://bitcoinops.org/en/topics/eclipse-attacks/)
 - Biryukov, Khovratovich, Pustogarov, [Deanonymisation of clients in Bitcoin P2P network](https://arxiv.org/abs/1405.7418) (2014)
@@ -68,6 +71,18 @@
 - **(R)** [Optech: Ecash](https://bitcoinops.org/en/topics/ecash/)
 - [cashu.space](https://cashu.space) · [fedimint.org](https://fedimint.org)
 - Chaum, *Security without Identification: Transaction Systems to Make Big Brother Obsolete* (Communications of the ACM, 1985)
+
+## Bonus · Collaborative transactions and Fungi
+
+Fungi's docs are drafts and they change. Check the dates.
+
+- **(R)** [Fungi protocol suite: introduction](https://fungi-protocol.github.io/docs/): the honest, semi-honest and Byzantine settings in one page ([source](https://github.com/fungi-protocol/docs))
+- **(R)** *Collaborative transaction privacy*, the draft problem definition, under review in [fungi-protocol/docs#7](https://github.com/fungi-protocol/docs/pull/7): from payjoin to CoinJoin, and why each leaks
+- [PSBT Scrubber (BIP draft)](https://github.com/fungi-protocol/docs/blob/main/docs/bip-drafts/scrubber.md): which PSBT fields are safe to hand to someone you don't trust
+- Other draft chapters: cost function ([docs#15](https://github.com/fungi-protocol/docs/pull/15)), concurrent PSBT ([docs#16](https://github.com/fungi-protocol/docs/pull/16)), coalition formation ([docs#18](https://github.com/fungi-protocol/docs/pull/18))
+- [BIP174: PSBT](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) · [BIP370: PSBT version 2](https://github.com/bitcoin/bips/blob/master/bip-0370.mediawiki): the format Fungi builds on
+- [Transaction privacy simulator](https://fungi-protocol.github.io/tx-graph-privacy-vibes/): a toy town paying each other, seen by an analyst and by a participant. A teaching aid, not a measurement ([source](https://github.com/fungi-protocol/tx-graph-privacy-vibes))
+- Code: [fungi](https://github.com/fungi-protocol/fungi) · [concurrent-psbt](https://github.com/fungi-protocol/concurrent-psbt)
 
 ---
 

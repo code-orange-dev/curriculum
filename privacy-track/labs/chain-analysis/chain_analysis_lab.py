@@ -185,7 +185,8 @@ def load_sample_transactions() -> List[Transaction]:
         version=2, locktime=840_106, size=350, fee=1000
     ))
 
-    # TX 8: Unnecessary input heuristic — one input would suffice
+    # TX 8: Unnecessary input heuristic — the 50,000 output is smaller than every
+    # input, so it can't be the payment (one input would have been enough for it)
     transactions.append(Transaction(
         txid="9012345678901234567890abcdef1234567890abcdef1234567ab0c1d2e3f456",
         inputs=[
@@ -193,8 +194,8 @@ def load_sample_transactions() -> List[Transaction]:
             TxInput("prev_tx_16", 0, "p2wpkh", "bc1q sender_addr_011", 300_000),
         ],
         outputs=[
-            TxOutput(0, "p2wpkh", "bc1q payment_addr_001", 50_000),
-            TxOutput(1, "p2wpkh", "bc1q change_addr_003", 1_049_300),
+            TxOutput(0, "p2wpkh", "bc1q change_addr_003", 50_000),
+            TxOutput(1, "p2wpkh", "bc1q payment_addr_001", 1_049_300),
         ],
         version=2, locktime=840_107, size=210, fee=700
     ))
@@ -280,10 +281,13 @@ def detect_change_output(tx: Transaction) -> Dict[str, any]:
     #      (because the sender had more than they needed)
     #    Score: +10 for the larger output being change
     #
-    # 4. UNNECESSARY INPUT HEURISTIC:
-    #    - If removing any single input still covers the smaller output,
-    #      the smaller output is likely the payment.
-    #    Score: +20 for the smaller output being payment (larger = change)
+    # 4. UNNECESSARY INPUT HEURISTIC (only for transactions with 2+ inputs):
+    #    - Wallets normally add inputs only until the payment is covered.
+    #    - So an output that is smaller than EVERY input is probably change:
+    #      if it were the payment, one input would have been unnecessary.
+    #    - Example: inputs 2 and 3 BTC, outputs 4 and 1 BTC -> 1 BTC is the change.
+    #    Score: +20 for an output smaller than every input being change
+    #    (Note: this can disagree with heuristic 3. Real analysts weigh them.)
     #
     # 5. ADDRESS REUSE:
     #    - If an output address appears in the inputs of the same or other txs,
