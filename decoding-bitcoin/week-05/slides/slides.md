@@ -216,7 +216,7 @@ Week 6: Script basics
 - Pick your discussion question
 
 <!--
-Assign roles for next week now. Remind people to finish the GitHub Classroom exercises and the pair review.
+Assign roles for next week now. Remind people to finish the signing lab and the pair review.
 -->
 
 ---

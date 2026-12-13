@@ -39,7 +39,7 @@ Notes for [week 5: Signing and the transaction exercises](../README.md). For the
 Before the session:
 
 - Run lab steps 0 to 3 yourself on a fresh regtest node so you can help with errors.
-- Check that people have accepted the GitHub Classroom assignment. Some need help with git or with the test runner.
+- Check that people have started the signing lab. Some need help getting a regtest node running.
 - Make sure the Exercise driver has `jq` installed and a running regtest node.
 
 Where people get stuck:

@@ -60,7 +60,7 @@ Dates are for Code Orange's 2026-27 cohort (Mondays, 7pm UTC+8). Change them for
 | [2](./week-02/) | 23 Nov | [How a transaction lives](#week-2-how-a-transaction-lives) | Transactions roadmap, Transaction Lifecycle, Transaction Structure (first read: the main parts) |
 | [3](./week-03/) | 30 Nov | [Inside a transaction, byte by byte](#week-3-inside-a-transaction-byte-by-byte) | Technical Foundation, Transaction Structure (second read: every field) |
 | [4](./week-04/) | 7 Dec | [Building a transaction and paying the fee](#week-4-building-a-transaction-and-paying-the-fee) | Creating a Transaction, Fee Calculation |
-| [5](./week-05/) | 14 Dec | [Signing and the transaction exercises](#week-5-signing-and-the-transaction-exercises) | Signing Transactions, Exercises (GitHub Classroom) |
+| [5](./week-05/) | 14 Dec | [Signing and the transaction exercises](#week-5-signing-and-the-transaction-exercises) | Signing Transactions, signing lab |
 | [6](./week-06/) | 21 Dec | [Script basics](#week-6-script-basics) | Scripts overview, P2PK: Pay To Public Key, P2PKH: Pay To Public Key Hash |
 | [7](./week-07/) | 28 Dec | [P2SH and multisig](#week-7-p2sh-and-multisig) | P2SH: Pay To Script Hash (BIP 16), P2MS: Pay To Multisig |
 | [8](./week-08/) | 4 Jan | [Project: build your own Bitcoin stack](#week-8-project-build-your-own-bitcoin-stack) | Project: Build your own bitcoin Stack |
@@ -211,12 +211,12 @@ Pick inputs, create outputs and work out the fee in sats per virtual byte. See w
 
 **Opening question:** A signature proves something very specific. What exactly does it prove, and what doesn't it?
 
-How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then work through the GitHub Classroom exercises.
+How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then sign real transactions yourself in the signing lab.
 
 **Lessons:**
 
 - [Signing Transactions](https://bitcoindevs.xyz/decoding/transaction-signing)
-- [Exercises (GitHub Classroom)](https://bitcoindevs.xyz/decoding/transaction_exercises)
+- [Signing lab](./week-05/exercises/README.md#hands-on-lab-bitcoin-cli-regtest)
 
 **Discussion questions:**
 

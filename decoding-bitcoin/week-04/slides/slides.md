@@ -202,12 +202,12 @@ Summariser reads back takeaways. Collect open questions.
 Week 5: Signing and the transaction exercises
 
 - [Signing Transactions](https://bitcoindevs.xyz/decoding/transaction-signing)
-- [Exercises (GitHub Classroom)](https://bitcoindevs.xyz/decoding/transaction_exercises)
+- [Week 5 signing lab](../../week-05/exercises/README.md#hands-on-lab-bitcoin-cli-regtest)
 - Claim your question and next week's roles
 - Finish the Python fees lab if you can
 
 <!--
-Next week: what exactly a signature commits to. Start the GitHub Classroom exercises early, they take time.
+Next week: what exactly a signature commits to. Start the signing lab early, it takes time.
 Assign roles for week 5.
 -->
 

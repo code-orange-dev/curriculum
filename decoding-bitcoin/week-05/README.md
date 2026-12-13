@@ -6,12 +6,11 @@
 
 **Opening question:** A signature proves something very specific. What exactly does it prove, and what doesn't it?
 
-How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then work through the GitHub Classroom exercises.
+How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then sign real transactions yourself in the signing lab.
 
 ## Lessons (on Decoding Bitcoin)
 
 - [Signing Transactions](https://bitcoindevs.xyz/decoding/transaction-signing)
-- [Exercises (GitHub Classroom)](https://bitcoindevs.xyz/decoding/transaction_exercises)
 
 ## Discussion questions
 
@@ -26,7 +25,7 @@ Each participant owns one question and comes ready to explain it. Model answers 
 
 ## Exercises
 
-1. Complete the Decoding Bitcoin transaction exercises on GitHub Classroom. ([Coding exercises](https://bitcoindevs.xyz/decoding/transaction_exercises))
+1. Work through the signing lab on regtest: sign a transaction, try other sighash flags, and pass a PSBT between two wallets. ([Signing lab](./exercises/README.md#hands-on-lab-bitcoin-cli-regtest))
 2. Pair up with someone on Discord and review each other's exercise solutions. Note one thing you'd do differently. ([Discord](https://discord.gg/xd6dmPF9bA))
 3. Find a transaction that uses a sighash flag other than ALL (hint: search online for examples) and explain what it allowed.
 

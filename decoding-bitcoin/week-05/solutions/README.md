@@ -73,13 +73,9 @@ The computer could be full of malware and still not get the key. The thing to tr
 
 ## Core exercises
 
-### 1. Transaction exercises
+### 1. The signing lab
 
-We do not publish answers to the Decoding Bitcoin exercises. The GitHub Classroom repository comes with tests, and passing tests is the goal. If you are stuck, the most common problems are:
-
-- Byte order. Txids are shown big-endian but stored little-endian in the raw transaction. Amounts, version and locktime are little-endian.
-- CompactSize integers. `fd` means "the next 2 bytes are the length", `fe` means 4 bytes, `ff` means 8 bytes.
-- Forgetting the segwit marker and flag (`00 01`) when parsing, or including them when computing the txid.
+Answers to the lab questions are under [Lab answers](#lab-answers) below.
 
 ### 2. Pair review
 
