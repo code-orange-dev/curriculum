@@ -46,7 +46,7 @@ These come from the program's [Review Club playbook](https://github.com/code-ora
 ## Evidence and rewards
 
 - After each session, log for each participant who produced something: what was built/tested/reviewed, links, and the next step. The format is in the program's [CONTRIBUTOR_SCORECARD.md](https://github.com/code-orange-dev/code-orange-dev/blob/main/privacy-contributor-program/CONTRIBUTOR_SCORECARD.md)
-- Sats go to **completed proof of work**: a lab at 28/28, a test report someone else can follow, a merged doc fix, a reproduced bug. Never pay per comment or per PR opened. That's how programs end up spamming maintainers
+- Sats go to **completed proof of work**: a lab at 31/31, a test report someone else can follow, a merged doc fix, a reproduced bug. Never pay per comment or per PR opened. That's how programs end up spamming maintainers
 - Merged PRs go on the [PR dashboard](https://github.com/code-orange-dev/PR-tracking-dashboard)
 - Within 48 hours, send attendees: what we covered (2 lines), their one follow-up, and the next session date ([community playbook](https://github.com/code-orange-dev/community-playbook))
 
@@ -58,7 +58,7 @@ These come from the program's [Review Club playbook](https://github.com/code-ora
 
 **"I can't find anything to contribute."** A test report on an open PR is a contribution. So are docs. So is a reproduction of an open bug. [ISSUE_POOL.md](./ISSUE_POOL.md) links live searches and test targets for every session.
 
-**"Bitcoin Core is intimidating."** Start with the SP lab, which uses the exact vectors in `src/test/data/bip352_send_and_receive_vectors.json`. Then read `src/common/bip352.cpp`, which is short. That's a much gentler entry to Core than most.
+**"Bitcoin Core is intimidating."** Start with the SP lab, which uses the exact vectors in `src/test/data/bip352_send_and_receive_vectors.json`. Then read `src/common/bip352.cpp`, which is short (both files are on Core's `master` branch; as of December 2026 they are not in a release yet). That's a much gentler entry to Core than most.
 
 **"We only have 60 minutes."** Drop the Cypherpunk Corner, assign the Rabbit Hole reading as pre-work, and keep Hands-On + Review Circle.
 
@@ -76,6 +76,7 @@ Builders working on this season's topics. Invite one per month. Offer 30 minutes
 | Light clients | Rob Netzke / rustaceanrob (Kyoto), the Floresta maintainers (Vinteum) |
 | Network privacy | Vasil Dimov (private broadcast), 0xB10C (peer-observer) |
 | CoinSwap | Chris Belcher and the openswap team |
+| Collaborative transactions (bonus session) | The contributors to [Fungi](https://github.com/fungi-protocol): ask for someone who can talk about what still needs reading and testing in the drafts |
 
 ## After the season
 

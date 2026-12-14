@@ -2,7 +2,7 @@
 
 Three experiments on your own Bitcoin Core node: see what BIP324 hides from your ISP, broadcast a transaction without revealing your IP, and measure how many of your peers sit on the same network operator.
 
-**Needs:** Bitcoin Core **31.0 or later**, [Tor](https://www.torproject.org/download/) running locally (SOCKS on `127.0.0.1:9050`), `jq`, and Wireshark (or `tcpdump`). Everything below uses **signet** (P2P port 38333), with funds from a signet faucet.
+**Needs:** Bitcoin Core **31.0 or later** (use 32.1 or later if you can, see the note in experiment 2), [Tor](https://www.torproject.org/download/) running locally (SOCKS on `127.0.0.1:9050`), `jq`, and Wireshark (or `tcpdump`). Everything below uses **signet** (P2P port 38333), with funds from a signet faucet.
 
 > Facilitators: run it end to end the day before. Signet has far fewer Tor/I2P peers than mainnet, so private broadcast can take a while to find one. If it stalls, that's worth discussing in its own right.
 
@@ -42,7 +42,9 @@ bcli getpeerinfo | jq -r '.[] | [.addr, .network, .transport_protocol_type] | @t
 
 ## 2. Private broadcast: send without revealing your IP
 
-In Core 31, `-privatebroadcast` applies to the **`sendrawtransaction` RPC only**. Wallet sends are unaffected. So we build the transaction in the wallet but broadcast it ourselves.
+`-privatebroadcast` applies to the **`sendrawtransaction` RPC only**. Wallet sends are unaffected (still true in 32.1). So we build the transaction in the wallet but broadcast it ourselves.
+
+> **Version note (from the 32.1 release notes, not re-run for this guide):** Core now marks `-privatebroadcast` as experimental and describes it as best-effort. 32.1 fixed a possible IP leak: when a connection to a peer that claimed v2 support failed and was retried as v1, the retry could go out directly instead of through Tor. 32.1 also caps the private-broadcast queue at 10,000 transactions, stops after 1,000 send attempts per transaction, and adds `attempts_remaining` to `getprivatebroadcastinfo`. If a transaction gets stuck, `abortprivatebroadcast` removes it.
 
 ```bash
 bcli stop && bitcoind -daemon -privatebroadcast=1
@@ -60,9 +62,9 @@ bcli getprivatebroadcastinfo
 
 Watch `getprivatebroadcastinfo` until the transaction leaves the queue, then find it on a signet explorer.
 
-**What happened:** Core opened a fresh, short-lived connection to a Tor or I2P peer, handed over this one transaction, and closed the connection. The transaction didn't go into your own mempool first. Recipients never see your IP, and two transactions you broadcast this way can't be linked by connection.
+**What happened:** Core opened a fresh, short-lived connection to a Tor or I2P peer, handed over this one transaction, and closed the connection. The transaction didn't go into your own mempool first. Recipients don't see your IP, and two transactions you broadcast this way can't be linked by connection. Core calls this best-effort: the 32.1 fix above shows how one retry path can undo it.
 
-**Discuss:** why one connection per transaction? What would an observer learn if you broadcast your wallet's transactions normally, from the same IP, for a year?
+**Discuss:** why one connection per transaction? The leak fixed in 32.1 needed a peer that lied about supporting v2: who could set that up, and what would they learn? What would an observer learn if you broadcast your wallet's transactions normally, from the same IP, for a year?
 
 ## 3. ASmap: how surrounded are you?
 
@@ -78,7 +80,7 @@ bcli getpeerinfo | jq -r '.[] | select(.network=="ipv4" or .network=="ipv6") | .
 
 Count how many peers share an AS.
 
-**After**, restart with the asmap data embedded in Core 31 (it's off by default):
+**After**, restart with the asmap data embedded since Core 31 (it's off by default):
 
 ```bash
 bcli stop && bitcoind -daemon -asmap=1
@@ -86,7 +88,7 @@ bcli stop && bitcoind -daemon -asmap=1
 bcli getpeerinfo | jq -r '.[] | .mapped_as // "none"' | sort | uniq -c | sort -rn
 ```
 
-With asmap on, Core buckets peers by AS instead of by IP range, and `getpeerinfo` shows each peer's `mapped_as`.
+With asmap on, Core buckets peers by AS instead of by IP range, and `getpeerinfo` shows each peer's `mapped_as`. From 32.1, `getnetworkinfo` also reports `asmap_version`, a hash you can compare with the [asmap-data](https://github.com/bitcoin-core/asmap-data) repository.
 
 **Discuss:** compare the diversity before and after. Why is asmap off by default? (Think about who produces the map, how it goes stale, and whether every node should use the same one.)
 
@@ -99,5 +101,6 @@ With asmap on, Core buckets peers by AS instead of by IP range, and `getpeerinfo
 ## References
 
 - [Bitcoin Core 31.0 release notes](https://bitcoincore.org/en/releases/31.0/): `-privatebroadcast`, embedded asmap
+- [Bitcoin Core 32.1 release notes](https://bitcoincore.org/en/releases/32.1/): private-broadcast fixes and limits, `asmap_version`
 - [BIP324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki) · [Core `doc/tor.md`](https://github.com/bitcoin/bitcoin/blob/master/doc/tor.md)
 - [Optech: Eclipse attacks](https://bitcoinops.org/en/topics/eclipse-attacks/)

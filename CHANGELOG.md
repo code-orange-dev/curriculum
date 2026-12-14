@@ -2,6 +2,16 @@
 
 What changed in the curriculum, newest first. Small fixes are in the [commit history](https://github.com/code-orange-dev/curriculum/commits/main).
 
+## December 2026
+
+**Privacy Track**
+- New bonus session on collaborative transactions and the [Fungi protocol](https://github.com/fungi-protocol), with a new offline lab: count how many ways an analyst can read a payment, a payjoin and a CoinJoin
+- Fungi resources added where they fit: the Lumen Fingerprints explorer in S4, the PSBT Scrubber draft in S6, live searches in the issue pool, a reading list section and glossary terms
+- Silent Payments lab updated to the current 31 official BIP352 vectors (was 28). The reference solutions pass all of them
+- Facts re-checked against Bitcoin Core in December 2026: #36338 is merged, the BIP352 code is on `master` but not in release 32.1, and private broadcast got a leak fix and an "experimental" label
+- Fixed the unnecessary input heuristic, which was explained the wrong way round in the glossary and the chain-analysis lab
+- The track README links the live sessions' notes and recordings
+
 ## November 2026
 
 **Decoding Bitcoin, rebuilt for the 10-week cohort**

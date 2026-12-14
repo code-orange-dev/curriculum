@@ -18,7 +18,7 @@
 
 **Fee fingerprinting:** Identifying wallet software by its fee estimation behavior. Bitcoin Core uses `estimatesmartfee` which produces distinctive fee rates. Some wallets use round fee rates (5, 10, 20 sat/vB). Others use fixed rates regardless of mempool conditions.
 
-**Unnecessary input heuristic:** If a transaction has multiple inputs and one input alone would cover the payment + fee, the smaller output is likely the payment (not change). This helps identify change outputs in multi-input transactions.
+**Unnecessary input heuristic:** Wallets normally add inputs only until the payment is covered. So in a transaction with several inputs, an output that is smaller than every input is probably the change: if it were the payment, one input would have been unnecessary. Example: inputs of 2 and 3 BTC, outputs of 4 and 1 BTC. The 1 BTC output is the change. Wallets that consolidate coins break this rule, so it is a hint, not proof.
 
 ---
 
@@ -120,13 +120,39 @@
 
 **BIP324 (v2 P2P transport):** Encrypts connections between Bitcoin nodes. Stops passive observers (your ISP, a coffee-shop Wi-Fi) from reading or cheaply fingerprinting Bitcoin traffic. It does not hide what you send from the peer you send it to.
 
-**Private broadcast (`-privatebroadcast`):** Bitcoin Core 31 option: transactions submitted via `sendrawtransaction` (not yet wallet sends) are sent only via short-lived Tor or I2P connections, one transaction per connection, so recipients never learn your IP and can't link two of your transactions by connection.
+**Private broadcast (`-privatebroadcast`):** Bitcoin Core option, new in 31: transactions submitted via `sendrawtransaction` (not yet wallet sends) are sent only via short-lived Tor or I2P connections, one transaction per connection, so recipients don't learn your IP and can't link two of your transactions by connection. Core labels it experimental and best-effort. Release 32.1 fixed a case where a retried connection could skip Tor.
 
 **ASmap:** A map from IP address to Autonomous System (the network operator). With `-asmap=1` (embedded data since Core 31, off by default) Core spreads peers across operators instead of IP ranges, making eclipse attacks by a single large hoster or ISP harder.
 
 **Eclipse attack:** Surrounding a node so every peer it talks to is controlled by the attacker, who can then hide blocks, watch its transactions, or feed it a fake view of the chain.
 
 **Dandelion++:** A proposed propagation scheme that relays a new transaction along a random single path before broadcasting it widely, hiding the origin. Not deployed in Bitcoin Core; private broadcast over Tor/I2P addresses the same leak differently.
+
+---
+
+## Bonus session: Collaborative transactions and Fungi
+
+**Collaborative transaction:** A transaction whose inputs come from more than one owner. Payjoin and CoinJoin are both collaborative transactions. Each one makes the common-input-ownership heuristic wrong for that transaction.
+
+**Sub-transaction:** A part of a transaction (some of its inputs and some of its outputs) that could be one owner's own transaction, because its inputs cover its outputs. Analysts cut collaborative transactions into sub-transactions to find out who owns what.
+
+**Reading (interpretation):** One way of cutting a transaction into sub-transactions. The more readings fit the amounts, the less an analyst can say for sure. Readings can be removed later, for example when two outputs are spent together.
+
+**Net settlement:** Several people settle many payments between them in one transaction that only shows each person's net difference. The single payment amounts don't appear on-chain.
+
+**Intersection attack:** Combining what several transactions reveal about the same coins. Each CoinJoin alone may leave many readings, but only a few of them fit all the transactions together.
+
+**Honest, semi-honest and Byzantine settings:** Three levels of trust in the other participants, used by Fungi and common in cryptography. Honest: they follow the protocol and keep what they see private. Semi-honest (honest-but-curious): they follow the protocol but may share what they see. Byzantine: they may do anything, including trying to stop the transaction.
+
+**Fungi:** A family of protocols for building collaborative Bitcoin transactions, from interactive payments between people who know each other to market-based CoinJoins between strangers. Work in progress as of December 2026: most of its specs are drafts under review.
+
+**Concurrent PSBT:** A Fungi draft that treats the inputs and outputs of a PSBT as unordered sets, so several people can add to a transaction at the same time and merge their copies in any order. A fixed order is agreed before signing.
+
+**PSBT scrubber:** A proposed PSBT role (Fungi BIP draft) that removes privacy-sensitive fields, such as key derivation paths, before a PSBT is handed to someone outside the group you trust.
+
+**Cost function (wallet):** A score a wallet gives to each possible transaction so it can pick the best one. Coin selection already does this for fees. Fungi's drafts extend it with privacy costs, so that keeping ambiguity becomes part of normal wallet behavior.
+
+**Coalition formation:** In Fungi, the step where strangers agree to build a transaction together, using offers that can be combined. It generalizes JoinMarket's maker and taker market.
 
 ---
 
