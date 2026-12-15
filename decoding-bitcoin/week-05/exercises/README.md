@@ -4,37 +4,35 @@ Week 5 is about signing: what a signature commits to, where it is stored, and ho
 
 ## Core exercises
 
-### 1. Decoding Bitcoin transaction exercises
+### 1. The signing lab
 
-Open the [transaction exercises](https://bitcoindevs.xyz/decoding/transaction_exercises) and accept the GitHub Classroom assignment.
+The Decoding Bitcoin "Exercises (GitHub Classroom)" page is an empty placeholder, so this week's coding work is the [hands-on lab](#hands-on-lab-bitcoin-cli-regtest) below. Read the [Signing Transactions](https://bitcoindevs.xyz/decoding/transaction-signing) lesson first.
 
 Steps:
 
-1. Clone your assignment repository and read its README before you write any code.
-2. Run the tests once before you change anything, so you know what "failing" looks like.
-3. Solve one exercise at a time. Commit after each passing test.
-4. Push to GitHub so the automatic checks run.
+1. Do steps 0 to 6 of the lab and answer each question as you go.
+2. Keep your commands and answers in a gist or a repository, so your partner can read them.
 
 Write down:
 
-- Which exercise took you longest, and why.
-- One thing about the transaction format you only understood after the code worked.
-- Any test you could not make pass. Bring it to Monday's session.
+- Which step took you longest, and why.
+- One thing about signing you only understood after the commands worked.
+- Any step that did not work for you. Bring it to Monday's session.
 
 ### 2. Pair review on Discord
 
-Find a partner on [Discord](https://discord.gg/xd6dmPF9bA) and swap links to your exercise repositories.
+Find a partner on [Discord](https://discord.gg/xd6dmPF9bA) and swap links to your lab notes.
 
 Steps:
 
-1. Read your partner's code for one exercise you both solved.
-2. Check: Is little-endian vs big-endian handled correctly? Are variable-length integers (CompactSize) parsed for all sizes, not only the 1-byte case? Are magic numbers named?
+1. Read your partner's answers for one step you both did.
+2. Check: Did they explain why the txid stays the same after signing a segwit input? Did they get the sighash byte of each signature right?
 3. Leave at least one comment (a GitHub comment or a Discord message).
 
 Write down:
 
 - One thing your partner did better than you.
-- One thing you would do differently in their code, and why.
+- One thing you would do differently, and why.
 
 ### 3. Find a non-ALL sighash in the wild
 
